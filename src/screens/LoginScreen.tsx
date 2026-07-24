@@ -10,6 +10,7 @@ import {
   ScrollView,
   StatusBar,
 } from 'react-native';
+import { router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import PrimaryButton from '../components/PrimaryButton';
 import SocialButton from '@/components/SocialButton';
@@ -17,13 +18,16 @@ import SocialButton from '@/components/SocialButton';
 interface Props {
   onLogin?: () => void;
   onCreateAccount?: () => void;
+  onForgotPassword?: () => void;
 }
 
-const LoginScreen: React.FC<Props> = ({ onLogin, onCreateAccount }) => {
+const LoginScreen: React.FC<Props> = ({ onLogin, onCreateAccount, onForgotPassword }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [focusedField, setFocusedField] = useState<string | null>(null);
+
+  
 
   return (
     <KeyboardAvoidingView
@@ -110,8 +114,10 @@ const LoginScreen: React.FC<Props> = ({ onLogin, onCreateAccount }) => {
             onPress={() => onLogin?.()}
             style={styles.loginBtn}
           />
-          <TouchableOpacity>
-            <Text style={styles.forgotText}>Forgot password?</Text>
+          <TouchableOpacity
+          onPress={() => router.push('/forgot-password')}
+          >
+            <Text style={styles.forgotText} >Forgot password?</Text>
           </TouchableOpacity>
 
           {/* Divider */}
@@ -134,19 +140,13 @@ const LoginScreen: React.FC<Props> = ({ onLogin, onCreateAccount }) => {
           {/* Register link */}
           <View style={styles.registerRow}>
             <Text style={styles.registerText}>Don't have an account? </Text>
-            <TouchableOpacity onPress={() => onCreateAccount?.()}>
-              <Text style={styles.registerLink}>Sign up</Text>
+            <TouchableOpacity onPress={() => router.push('/register')}>
+              <Text style={styles.registerLink}>Register</Text>
             </TouchableOpacity>
           </View>
         </View>
 
-        {/* Footer */}
-        <Text style={styles.footerText}>
-          By continuing you agree to our{' '}
-          <Text style={styles.footerLink}>Terms of Service</Text>
-          {' & '}
-          <Text style={styles.footerLink}>Privacy Policy</Text>
-        </Text>
+      
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -155,7 +155,7 @@ const LoginScreen: React.FC<Props> = ({ onLogin, onCreateAccount }) => {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: '#f4f6fb',
+    backgroundColor: '#fff',
   },
   scroll: {
     flexGrow: 1,
@@ -202,11 +202,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderRadius: 28,
     padding: 28,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.08,
-    shadowRadius: 20,
-    elevation: 6,
+  
   },
   welcomeTitle: {
     fontSize: 22,
