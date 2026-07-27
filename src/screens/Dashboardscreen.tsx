@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import React from "react";
 import { SafeAreaView, ScrollView, StatusBar, StyleSheet } from "react-native";
 
@@ -11,20 +12,32 @@ import Header from "../components/common/Header";
 import { colors } from "../theme";
 
 export default function DashboardScreen({ userName = "Jose" }) {
+  const handleBalanceCardAction = (actionKey: string) => {
+    if (actionKey === "withdraw" || actionKey === "send") {
+      router.push("/(transfer)/send-money");
+    }
+  };
+
+  const handleTabChange = (tabKey: string) => {
+    if (tabKey === "transfers") {
+      router.push("/(transfer)/send-money");
+    }
+  };
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle="dark-content" />
 
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <Header name={userName} avatarUri="" />
-        <BalanceCard onAction={() => {}} />
+        <BalanceCard onAction={handleBalanceCardAction} />
         <QuickActions onEdit={() => {}} onPressItem={() => {}} />
         <SpendingOverview onViewAnalytics={() => {}} />
         <SavingsGoal onViewGoals={() => {}} />
         <RecentTransactions onSeeAll={() => {}} />
       </ScrollView>
 
-      <BottomNav activeTab="home" onChangeTab={() => {}} />
+      <BottomNav activeTab="home" onChangeTab={handleTabChange} />
     </SafeAreaView>
   );
 }

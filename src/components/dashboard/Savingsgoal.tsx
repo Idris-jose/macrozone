@@ -3,37 +3,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import Svg, { Circle } from "react-native-svg";
 import { colors, fonts, radius, spacing } from "../../theme";
 
-function ProgressRing({ size = 56, strokeWidth = 5, progress = 0.84 }) {
-  const radiusPx = (size - strokeWidth) / 2;
-  const circumference = 2 * Math.PI * radiusPx;
-  const dashOffset = circumference * (1 - progress);
 
-  return (
-    <Svg width={size} height={size}>
-      <Circle
-        cx={size / 2}
-        cy={size / 2}
-        r={radiusPx}
-        stroke={colors.border}
-        strokeWidth={strokeWidth}
-        fill="none"
-      />
-      <Circle
-        cx={size / 2}
-        cy={size / 2}
-        r={radiusPx}
-        stroke={colors.green}
-        strokeWidth={strokeWidth}
-        fill="none"
-        strokeDasharray={`${circumference} ${circumference}`}
-        strokeDashoffset={dashOffset}
-        strokeLinecap="round"
-        rotation="-90"
-        origin={`${size / 2}, ${size / 2}`}
-      />
-    </Svg>
-  );
-}
 
 export default function SavingsGoal({
   goalName = "MacBook Pro",
@@ -53,23 +23,24 @@ export default function SavingsGoal({
       </View>
 
       <View style={styles.card}>
-        <View style={styles.ringWrap}>
-          <ProgressRing progress={progress} />
-          <View style={styles.ringCenter}>
-            <Text style={styles.ringPercent}>
-              {Math.round(progress * 100)}%
-            </Text>
-          </View>
-        </View>
+       <View style={styles.ringWrap}>
+         <View style={styles.back} />
+       </View>
 
         <View style={styles.info}>
           <Text style={styles.goalName}>{goalName}</Text>
           <Text style={styles.goalAmount}>
             ${saved}/${target}
           </Text>
+          <View style={styles.track}>
+                  <View
+                    style={[styles.fill, { width: `${Math.min(progress, 1) * 100}%` }]}
+                  />
+           </View>
+           <Text style={styles.daysLeft}>{daysLeft} days left</Text>
         </View>
 
-        <Text style={styles.daysLeft}>{daysLeft} days left</Text>
+        
       </View>
     </View>
   );
@@ -90,6 +61,17 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: colors.textDark,
     fontFamily: fonts.semiBold,
+  },
+   track: {
+    height: 8,
+    borderRadius: radius.pill,
+    backgroundColor: colors.border,
+    overflow: "hidden",
+  },
+  fill: {
+    height: "100%",
+    borderRadius: radius.pill,
+    backgroundColor: colors.navActive,
   },
   link: {
     fontSize: 12,
@@ -119,6 +101,12 @@ const styles = StyleSheet.create({
     color: colors.textDark,
     fontFamily: fonts.bold,
   },
+  back: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: colors.border,
+  },
   info: {
     flex: 1,
     marginLeft: spacing.md,
@@ -130,12 +118,14 @@ const styles = StyleSheet.create({
   },
   goalAmount: {
     fontSize: 12,
+     marginBottom: 4,
     color: colors.textGray,
     marginTop: 2,
     fontFamily: fonts.regular,
   },
   daysLeft: {
     fontSize: 11,
+     marginTop: 10,
     color: colors.textGray,
     fontFamily: fonts.regular,
   },

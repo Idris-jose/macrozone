@@ -6,7 +6,7 @@ import { colors, fonts, radius, spacing } from "../../theme";
 
 const ACTIONS = [
   { key: "add", label: "Add Money", icon: "plus" },
-  { key: "withdraw", label: "Withdraw", icon: "arrow-up-right" },
+  { key: "withdraw", label: "send money", icon: "arrow-up-right" },
   { key: "transactions", label: "Transactions", icon: "list" },
 ];
 
