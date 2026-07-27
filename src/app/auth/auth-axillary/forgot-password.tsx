@@ -1,16 +1,12 @@
-import PrimaryButton from "@/components/PrimaryButton";
-import { useLocalSearchParams } from "expo-router";
+import PrimaryButton from "@/components/common/buttons/PrimaryButton";
 import { router } from "expo-router";
-import  { useState } from "react";
-import React from "react";
+import React, { useState } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 
-const OTP_LENGTH = 4;
+export default function ForgotPassword() {
+  const [email, setEmail] = useState("");
 
-export default function forgotpassword() {
-    const [email, setEmail] = useState('');
-
-   const [focusedField, setFocusedField] = useState<string | null>(null);
+  const [focusedField, setFocusedField] = useState<string | null>(null);
 
   return (
     <View style={styles.screen}>
@@ -46,9 +42,9 @@ export default function forgotpassword() {
         label="Send new password"
         onPress={() => {
           if (email) {
-            router.push({ pathname: '/otp', params: { email } });
+            router.push({ pathname: "/otp", params: { email } });
           } else {
-            router.push('/otp');
+            router.push("/otp");
           }
         }}
         style={{ marginBottom: 10 }}
@@ -108,19 +104,19 @@ const styles = StyleSheet.create({
     color: "#3d4460",
     marginBottom: 8,
   },
-   inputWrapper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#f4f6fb',
+  inputWrapper: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#f4f6fb",
     borderRadius: 14,
     borderWidth: 1.5,
-    borderColor: '#e8ecf4',
+    borderColor: "#e8ecf4",
     paddingHorizontal: 14,
     height: 52,
   },
   inputWrapperFocused: {
-    borderColor: '#4a72ff',
-    backgroundColor: '#f0f3ff',
+    borderColor: "#4a72ff",
+    backgroundColor: "#f0f3ff",
   },
   inputIcon: {
     fontSize: 16,
@@ -129,7 +125,7 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     fontSize: 15,
-    fontFamily: 'InstrumentSans_400Regular',
-    color: '#1a1a2e',
+    fontFamily: "InstrumentSans_400Regular",
+    color: "#1a1a2e",
   },
 });

@@ -1,6 +1,6 @@
-import React from 'react';
-import { View, StyleSheet, Animated, useWindowDimensions } from 'react-native';
-import { OnboardingSlide } from '../data/onboardingData';
+import React from "react";
+import { Animated, StyleSheet, useWindowDimensions, View } from "react-native";
+import { OnboardingSlide } from "../../../data/onboardingData";
 
 interface Props {
   data: OnboardingSlide[];
@@ -18,13 +18,13 @@ const Paginator: React.FC<Props> = ({ data, scrollX }) => {
         const dotWidth = scrollX.interpolate({
           inputRange,
           outputRange: [8, 20, 8],
-          extrapolate: 'clamp',
+          extrapolate: "clamp",
         });
 
         const opacity = scrollX.interpolate({
           inputRange,
           outputRange: [0.3, 1, 0.3],
-          extrapolate: 'clamp',
+          extrapolate: "clamp",
         });
 
         return (
@@ -40,15 +40,15 @@ const Paginator: React.FC<Props> = ({ data, scrollX }) => {
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'row',
+    flexDirection: "row",
     height: 64,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   dot: {
     height: 8,
     borderRadius: 4,
-    backgroundColor: '#3d5af1',
+    backgroundColor: "#3d5af1",
     marginHorizontal: 4,
   },
 });

@@ -1,17 +1,17 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState } from "react";
 import {
-  Animated,
-  FlatList,
-  StyleSheet,
-  View,
-  ViewToken,
-  useWindowDimensions
-} from 'react-native';
+    Animated,
+    FlatList,
+    StyleSheet,
+    View,
+    ViewToken,
+    useWindowDimensions,
+} from "react-native";
 
-import OnboardingItem from '../components/OnboardingItem';
-import Paginator from '../components/Paginator';
-import PrimaryButton from '../components/PrimaryButton';
-import onboardingData from '../data/onboardingData';
+import OnboardingItem from "../components/common/Home/OnboardingItem";
+import Paginator from "../components/common/Home/Paginator";
+import PrimaryButton from "../components/common/buttons/PrimaryButton";
+import onboardingData from "../data/onboardingData";
 
 interface Props {
   onDone: () => void;
@@ -23,11 +23,16 @@ const OnboardingScreen: React.FC<Props> = ({ onDone }) => {
   const flatListRef = useRef<FlatList>(null);
   const { width } = useWindowDimensions();
 
-  const viewableItemsChanged = useRef(({ viewableItems }: { viewableItems: ViewToken[] }) => {
-    if (viewableItems[0]?.index !== undefined && viewableItems[0]?.index !== null) {
-      setCurrentIndex(viewableItems[0].index);
-    }
-  }).current;
+  const viewableItemsChanged = useRef(
+    ({ viewableItems }: { viewableItems: ViewToken[] }) => {
+      if (
+        viewableItems[0]?.index !== undefined &&
+        viewableItems[0]?.index !== null
+      ) {
+        setCurrentIndex(viewableItems[0].index);
+      }
+    },
+  ).current;
 
   const viewConfig = useRef({ viewAreaCoveragePercentThreshold: 50 }).current;
 
@@ -62,7 +67,7 @@ const OnboardingScreen: React.FC<Props> = ({ onDone }) => {
           bounces={false}
           onScroll={Animated.event(
             [{ nativeEvent: { contentOffset: { x: scrollX } } }],
-            { useNativeDriver: false }
+            { useNativeDriver: false },
           )}
           onViewableItemsChanged={viewableItemsChanged}
           viewabilityConfig={viewConfig}
@@ -75,13 +80,25 @@ const OnboardingScreen: React.FC<Props> = ({ onDone }) => {
       <View style={styles.footer}>
         {!isLastSlide ? (
           <>
-            <PrimaryButton label="Next" onPress={scrollNext} style={styles.buttonSpacing} />
-            <PrimaryButton variant="outline" label="Skip" onPress={finishOnboarding} style={styles.buttonSpacing} />
-
+            <PrimaryButton
+              label="Next"
+              onPress={scrollNext}
+              style={styles.buttonSpacing}
+            />
+            <PrimaryButton
+              variant="outline"
+              label="Skip"
+              onPress={finishOnboarding}
+              style={styles.buttonSpacing}
+            />
           </>
         ) : (
           <>
-            <PrimaryButton label="Register" onPress={finishOnboarding} style={styles.buttonSpacing} />
+            <PrimaryButton
+              label="Register"
+              onPress={finishOnboarding}
+              style={styles.buttonSpacing}
+            />
             <PrimaryButton
               label="Create Account"
               onPress={finishOnboarding}
@@ -97,7 +114,7 @@ const OnboardingScreen: React.FC<Props> = ({ onDone }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
   },
   footer: {
     paddingHorizontal: 24,
@@ -107,13 +124,13 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   skipButton: {
-    alignItems: 'center',
+    alignItems: "center",
     paddingVertical: 10,
   },
   skipText: {
-    color: '#888',
+    color: "#888",
     fontSize: 14,
-    fontFamily: 'InstrumentSans_400Regular',
+    fontFamily: "InstrumentSans_400Regular",
   },
 });
 

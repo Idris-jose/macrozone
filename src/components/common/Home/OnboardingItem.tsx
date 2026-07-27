@@ -1,6 +1,12 @@
-import React from 'react';
-import { Image, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { OnboardingSlide } from '../data/onboardingData';
+import React from "react";
+import {
+    Image,
+    StyleSheet,
+    Text,
+    useWindowDimensions,
+    View,
+} from "react-native";
+import { OnboardingSlide } from "../../../data/onboardingData";
 
 interface Props {
   item: OnboardingSlide;
@@ -31,32 +37,32 @@ const OnboardingItem: React.FC<Props> = ({ item }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     paddingHorizontal: 24,
   },
   imageWrapper: {
     flex: 0.6,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   textWrapper: {
     flex: 0.4,
     marginTop: 45,
-    alignItems: 'center',
+    alignItems: "center",
   },
   title: {
-    fontFamily: 'InstrumentSans_700Bold',
+    fontFamily: "InstrumentSans_700Bold",
     fontSize: 22,
     marginBottom: 10,
-    color: '#1a1a2e',
-    textAlign: 'center',
+    color: "#1a1a2e",
+    textAlign: "center",
   },
   description: {
-    fontFamily: 'InstrumentSans_400Regular',
+    fontFamily: "InstrumentSans_400Regular",
     fontSize: 15,
-    color: '#666',
-    textAlign: 'center',
+    color: "#666",
+    textAlign: "center",
     paddingHorizontal: 30,
     lineHeight: 22,
   },

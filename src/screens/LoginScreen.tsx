@@ -1,19 +1,19 @@
-import React, { useState } from 'react';
+import SocialButton from "@/components/common/buttons/SocialButton";
+import { LinearGradient } from "expo-linear-gradient";
+import { router } from "expo-router";
+import React, { useState } from "react";
 import {
-  View,
-  Text,
-  TextInput,
-  StyleSheet,
-  TouchableOpacity,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StatusBar,
-} from 'react-native';
-import { router } from 'expo-router';
-import { LinearGradient } from 'expo-linear-gradient';
-import PrimaryButton from '../components/PrimaryButton';
-import SocialButton from '@/components/SocialButton';
+    KeyboardAvoidingView,
+    Platform,
+    ScrollView,
+    StatusBar,
+    StyleSheet,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
+} from "react-native";
+import PrimaryButton from "../components/common/buttons/PrimaryButton";
 
 interface Props {
   onLogin?: () => void;
@@ -21,18 +21,20 @@ interface Props {
   onForgotPassword?: () => void;
 }
 
-const LoginScreen: React.FC<Props> = ({ onLogin, onCreateAccount, onForgotPassword }) => {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+const LoginScreen: React.FC<Props> = ({
+  onLogin,
+  onCreateAccount,
+  onForgotPassword,
+}) => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [focusedField, setFocusedField] = useState<string | null>(null);
-
-  
 
   return (
     <KeyboardAvoidingView
       style={styles.root}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <StatusBar barStyle="light-content" />
       <ScrollView
@@ -42,24 +44,21 @@ const LoginScreen: React.FC<Props> = ({ onLogin, onCreateAccount, onForgotPasswo
       >
         {/* Gradient header */}
         <LinearGradient
-          colors={['#1e3fd0', '#4a72ff']}
+          colors={["#1e3fd0", "#4a72ff"]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.gradientHeader}
-        >
-          
-        </LinearGradient>
+        ></LinearGradient>
 
         {/* White card */}
         <View style={styles.card}>
-        
           {/* Email */}
           <View style={styles.fieldGroup}>
             <Text style={styles.label}>Email/Username</Text>
             <View
               style={[
                 styles.inputWrapper,
-                focusedField === 'email' && styles.inputWrapperFocused,
+                focusedField === "email" && styles.inputWrapperFocused,
               ]}
             >
               <TextInput
@@ -71,7 +70,7 @@ const LoginScreen: React.FC<Props> = ({ onLogin, onCreateAccount, onForgotPasswo
                 autoCorrect={false}
                 value={email}
                 onChangeText={setEmail}
-                onFocus={() => setFocusedField('email')}
+                onFocus={() => setFocusedField("email")}
                 onBlur={() => setFocusedField(null)}
               />
             </View>
@@ -81,12 +80,11 @@ const LoginScreen: React.FC<Props> = ({ onLogin, onCreateAccount, onForgotPasswo
           <View style={styles.fieldGroup}>
             <View style={styles.labelRow}>
               <Text style={styles.label}>Password</Text>
-            
             </View>
             <View
               style={[
                 styles.inputWrapper,
-                focusedField === 'password' && styles.inputWrapperFocused,
+                focusedField === "password" && styles.inputWrapperFocused,
               ]}
             >
               <TextInput
@@ -96,14 +94,16 @@ const LoginScreen: React.FC<Props> = ({ onLogin, onCreateAccount, onForgotPasswo
                 secureTextEntry={!passwordVisible}
                 value={password}
                 onChangeText={setPassword}
-                onFocus={() => setFocusedField('password')}
+                onFocus={() => setFocusedField("password")}
                 onBlur={() => setFocusedField(null)}
               />
               <TouchableOpacity
                 onPress={() => setPasswordVisible((v) => !v)}
                 style={styles.eyeBtn}
               >
-                <Text style={styles.eyeIcon}>{passwordVisible ? '🙈' : '👁️'}</Text>
+                <Text style={styles.eyeIcon}>
+                  {passwordVisible ? "🙈" : "👁️"}
+                </Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -114,10 +114,8 @@ const LoginScreen: React.FC<Props> = ({ onLogin, onCreateAccount, onForgotPasswo
             onPress={() => onLogin?.()}
             style={styles.loginBtn}
           />
-          <TouchableOpacity
-          onPress={() => router.push('/forgot-password')}
-          >
-            <Text style={styles.forgotText} >Forgot password?</Text>
+          <TouchableOpacity onPress={() => router.push("/forgot-password")}>
+            <Text style={styles.forgotText}>Forgot password?</Text>
           </TouchableOpacity>
 
           {/* Divider */}
@@ -140,13 +138,11 @@ const LoginScreen: React.FC<Props> = ({ onLogin, onCreateAccount, onForgotPasswo
           {/* Register link */}
           <View style={styles.registerRow}>
             <Text style={styles.registerText}>Don't have an account? </Text>
-            <TouchableOpacity onPress={() => router.push('/register')}>
+            <TouchableOpacity onPress={() => router.push("/register")}>
               <Text style={styles.registerLink}>Register</Text>
             </TouchableOpacity>
           </View>
         </View>
-
-      
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -155,7 +151,7 @@ const LoginScreen: React.FC<Props> = ({ onLogin, onCreateAccount, onForgotPasswo
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
   },
   scroll: {
     flexGrow: 1,
@@ -163,7 +159,7 @@ const styles = StyleSheet.create({
   },
   // Gradient hero header
   gradientHeader: {
-    alignItems: 'center',
+    alignItems: "center",
     paddingTop: 64,
     paddingBottom: 48,
   },
@@ -171,49 +167,48 @@ const styles = StyleSheet.create({
     width: 76,
     height: 76,
     borderRadius: 22,
-    backgroundColor: 'rgba(255,255,255,0.18)',
+    backgroundColor: "rgba(255,255,255,0.18)",
     borderWidth: 1.5,
-    borderColor: 'rgba(255,255,255,0.35)',
-    alignItems: 'center',
-    justifyContent: 'center',
+    borderColor: "rgba(255,255,255,0.35)",
+    alignItems: "center",
+    justifyContent: "center",
     marginBottom: 16,
   },
   logoLetter: {
     fontSize: 40,
-    fontFamily: 'InstrumentSans_700Bold',
-    color: '#fff',
+    fontFamily: "InstrumentSans_700Bold",
+    color: "#fff",
     lineHeight: 46,
   },
   appName: {
     fontSize: 28,
-    fontFamily: 'InstrumentSans_700Bold',
-    color: '#fff',
+    fontFamily: "InstrumentSans_700Bold",
+    color: "#fff",
     letterSpacing: 0.4,
   },
   tagline: {
     fontSize: 14,
-    fontFamily: 'InstrumentSans_400Regular',
-    color: 'rgba(255,255,255,0.75)',
+    fontFamily: "InstrumentSans_400Regular",
+    color: "rgba(255,255,255,0.75)",
     marginTop: 6,
   },
   // Form card
   card: {
     marginTop: -28,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 28,
     padding: 28,
-  
   },
   welcomeTitle: {
     fontSize: 22,
-    fontFamily: 'InstrumentSans_700Bold',
-    color: '#1a1a2e',
+    fontFamily: "InstrumentSans_700Bold",
+    color: "#1a1a2e",
     marginBottom: 4,
   },
   welcomeSub: {
     fontSize: 14,
-    fontFamily: 'InstrumentSans_400Regular',
-    color: '#8a93a8',
+    fontFamily: "InstrumentSans_400Regular",
+    color: "#8a93a8",
     marginBottom: 28,
   },
   // Fields
@@ -221,36 +216,36 @@ const styles = StyleSheet.create({
     marginBottom: 18,
   },
   labelRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
   label: {
     fontSize: 13,
-    fontFamily: 'InstrumentSans_600SemiBold',
-    color: '#3d4460',
+    fontFamily: "InstrumentSans_600SemiBold",
+    color: "#3d4460",
     marginBottom: 8,
   },
   forgotText: {
     fontSize: 13,
-    fontFamily: 'InstrumentSans_500Medium',
-    textAlign: 'center',
-    color: '#4a72ff',
+    fontFamily: "InstrumentSans_500Medium",
+    textAlign: "center",
+    color: "#4a72ff",
     marginBottom: 8,
   },
   inputWrapper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#f4f6fb',
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#f4f6fb",
     borderRadius: 14,
     borderWidth: 1.5,
-    borderColor: '#e8ecf4',
+    borderColor: "#e8ecf4",
     paddingHorizontal: 14,
     height: 52,
   },
   inputWrapperFocused: {
-    borderColor: '#4a72ff',
-    backgroundColor: '#f0f3ff',
+    borderColor: "#4a72ff",
+    backgroundColor: "#f0f3ff",
   },
   inputIcon: {
     fontSize: 16,
@@ -259,8 +254,8 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     fontSize: 15,
-    fontFamily: 'InstrumentSans_400Regular',
-    color: '#1a1a2e',
+    fontFamily: "InstrumentSans_400Regular",
+    color: "#1a1a2e",
   },
   eyeBtn: {
     padding: 4,
@@ -274,50 +269,50 @@ const styles = StyleSheet.create({
   },
   // Divider
   divider: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     marginBottom: 20,
   },
   dividerLine: {
     flex: 1,
     height: 1,
-    backgroundColor: '#e8ecf4',
+    backgroundColor: "#e8ecf4",
   },
   dividerText: {
     fontSize: 13,
-    fontFamily: 'InstrumentSans_400Regular',
-    color: '#b0b7c3',
+    fontFamily: "InstrumentSans_400Regular",
+    color: "#b0b7c3",
     marginHorizontal: 12,
   },
   // Bottom register row
   registerRow: {
-    flexDirection: 'row',
-    justifyContent: 'center',
+    flexDirection: "row",
+    justifyContent: "center",
     marginTop: 20,
   },
   registerText: {
     fontSize: 14,
-    fontFamily: 'InstrumentSans_400Regular',
-    color: '#8a93a8',
+    fontFamily: "InstrumentSans_400Regular",
+    color: "#8a93a8",
   },
   registerLink: {
     fontSize: 14,
-    fontFamily: 'InstrumentSans_600SemiBold',
-    color: '#4a72ff',
+    fontFamily: "InstrumentSans_600SemiBold",
+    color: "#4a72ff",
   },
   // Footer
   footerText: {
-    textAlign: 'center',
+    textAlign: "center",
     fontSize: 12,
-    fontFamily: 'InstrumentSans_400Regular',
-    color: '#b0b7c3',
+    fontFamily: "InstrumentSans_400Regular",
+    color: "#b0b7c3",
     marginTop: 24,
     paddingHorizontal: 32,
     lineHeight: 18,
   },
   footerLink: {
-    color: '#4a72ff',
-    fontFamily: 'InstrumentSans_500Medium',
+    color: "#4a72ff",
+    fontFamily: "InstrumentSans_500Medium",
   },
 });
 
