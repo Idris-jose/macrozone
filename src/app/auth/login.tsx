@@ -6,7 +6,7 @@ export default function Login() {
   return (
     <LoginScreen
       onLogin={() => router.push('/home')}
-      onForgotPassword={() => router.push('./forgot-password')}
+      onForgotPassword={() => router.push('./auth-axillary/forgot-password')}
       onCreateAccount={() => {}}
     />
   );

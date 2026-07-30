@@ -114,7 +114,7 @@ const LoginScreen: React.FC<Props> = ({
             onPress={() => onLogin?.()}
             style={styles.loginBtn}
           />
-          <TouchableOpacity onPress={() => router.push("/forgot-password")}>
+          <TouchableOpacity onPress={() => router.push("../app/auth/auth-axillary/forgot-password")}>
             <Text style={styles.forgotText}>Forgot password?</Text>
           </TouchableOpacity>
 
