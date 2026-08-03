@@ -42,9 +42,9 @@ export default function ForgotPassword() {
         label="Send new password"
         onPress={() => {
           if (email) {
-            router.push({ pathname: "/otp", params: { email } });
+            router.push({ pathname: '/auth/auth-axillary/otp', params: { email } });
           } else {
-            router.push("/otp");
+            router.push('/auth/auth-axillary/otp');
           }
         }}
         style={{ marginBottom: 10 }}

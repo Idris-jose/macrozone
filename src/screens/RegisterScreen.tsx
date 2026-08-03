@@ -34,7 +34,7 @@ const RegisterScreen: React.FC<Props> = ({ onLogin, onCreateAccount }) => {
   const handleRegister = () => {
     // TODO: call your actual sign-up API here first,
     // then navigate once it succeeds
-    router.push({ pathname: "/otp", params: { email: fields.email } });
+    router.push({ pathname: '/auth/auth-axillary/otp', params: { email: fields.email } });
   };
 
   return (
@@ -55,11 +55,7 @@ const RegisterScreen: React.FC<Props> = ({ onLogin, onCreateAccount }) => {
           end={{ x: 1, y: 1 }}
           style={styles.gradientHeader}
         >
-          <View style={styles.logoCircle}>
-            <Text style={styles.logoLetter}>M</Text>
-          </View>
-          <Text style={styles.appName}>Macrozone</Text>
-          <Text style={styles.tagline}>Create your account</Text>
+         
         </LinearGradient>
 
         {/* White card */}

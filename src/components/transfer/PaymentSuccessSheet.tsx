@@ -43,8 +43,10 @@ export default function PaymentSuccessSheet({ visible, onClose, onContinue, data
     }
   }, [visible]);
 
-  const initials = data.recipientName
+  const recipientName = data?.recipientName || 'Transfer';
+  const initials = recipientName
     .split(' ')
+    .filter(Boolean)
     .map(w => w[0])
     .join('')
     .slice(0, 2)

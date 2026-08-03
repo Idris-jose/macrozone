@@ -1,25 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import OnboardingScreen from '../screens/OnboardingScreen';
-import LoginScreen from '../screens/LoginScreen';
-import DashboardScreen from '../screens/Dashboardscreen';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { router } from 'expo-router';
 
 export default function App() {
-  const [showOnboarding, setShowOnboarding] = useState(true);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-
-  if (showOnboarding) {
-    return <OnboardingScreen onDone={() => setShowOnboarding(false)} />;
-  }
-
-  if (!isLoggedIn) {
-    return (
-      <LoginScreen
-        onLogin={() => setIsLoggedIn(true)}
-        onCreateAccount={() => console.log('Create account pressed')}
-      />
-    );
-  }
-
-  return <DashboardScreen />;
+  return (
+    <OnboardingScreen onDone={() => router.replace('/auth/login')} />
+  );
 }

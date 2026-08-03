@@ -21,6 +21,8 @@ export default function DashboardScreen({ userName = "Jose" }) {
   const handleTabChange = (tabKey: string) => {
     if (tabKey === "transfers") {
       router.push("/(transfer)/send-money");
+    } else if (tabKey === "goals") {
+      router.push("/goals");
     }
   };
 

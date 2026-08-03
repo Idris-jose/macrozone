@@ -80,18 +80,23 @@ export default function EnterPinScreen() {
     router.replace('/');
   };
 
+  const safeRecipientName = recipientName || 'Goal Savings';
+  const safeRecipientBank = recipientBank || 'MacroZone Wallet';
+  const safeAccountNumber = accountNumber || 'Deposit';
+  const parsedAmount = isNaN(parseFloat(amount as string)) ? 0 : parseFloat(amount as string);
+
   const confirmData: ConfirmPaymentData = {
-    recipientName: recipientName as string,
-    recipientBank: recipientBank as string,
-    accountNumber: accountNumber as string,
-    amount: parseFloat(amount as string).toFixed(2),
+    recipientName: safeRecipientName,
+    recipientBank: safeRecipientBank,
+    accountNumber: safeAccountNumber,
+    amount: parsedAmount.toFixed(2),
     fee: 'Free',
   };
 
   const successData: SuccessData = {
-    recipientName: recipientName as string,
-    recipientBank: recipientBank as string,
-    amount: parseFloat(amount as string).toFixed(2),
+    recipientName: safeRecipientName,
+    recipientBank: safeRecipientBank,
+    amount: parsedAmount.toFixed(2),
   };
 
   return (
@@ -107,14 +112,7 @@ export default function EnterPinScreen() {
         <View style={{ width: 36 }} />
       </View>
 
-      {/* Amount display */}
-      <View style={styles.amountSection}>
-        <View style={styles.amountBubble}>
-          <Text style={styles.amountLabel}>Sending</Text>
-          <Text style={styles.amountValue}>${parseFloat(amount as string)}</Text>
-          <Text style={styles.amountTo}>to {recipientName}</Text>
-        </View>
-      </View>
+     
 
       {/* PIN instruction */}
       <Text style={styles.pinTitle}>Enter Transaction PIN</Text>
@@ -218,9 +216,10 @@ const styles = StyleSheet.create({
   },
   pinTitle: {
     fontSize: 18,
+    marginTop: 20,
     fontFamily: fonts.bold,
     color: colors.textDark,
-    textAlign: 'center',
+    textAlign: 'center', 
     marginBottom: 6,
   },
   pinSub: {

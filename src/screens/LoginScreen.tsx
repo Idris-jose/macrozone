@@ -1,6 +1,5 @@
 import SocialButton from "@/components/common/buttons/SocialButton";
 import { LinearGradient } from "expo-linear-gradient";
-import { router } from "expo-router";
 import React, { useState } from "react";
 import {
     KeyboardAvoidingView,
@@ -14,6 +13,7 @@ import {
     View,
 } from "react-native";
 import PrimaryButton from "../components/common/buttons/PrimaryButton";
+import { router } from "expo-router";
 
 interface Props {
   onLogin?: () => void;
@@ -114,7 +114,7 @@ const LoginScreen: React.FC<Props> = ({
             onPress={() => onLogin?.()}
             style={styles.loginBtn}
           />
-          <TouchableOpacity onPress={() => router.push("../app/auth/auth-axillary/forgot-password")}>
+          <TouchableOpacity onPress={() => onForgotPassword?.()}>
             <Text style={styles.forgotText}>Forgot password?</Text>
           </TouchableOpacity>
 
@@ -138,7 +138,7 @@ const LoginScreen: React.FC<Props> = ({
           {/* Register link */}
           <View style={styles.registerRow}>
             <Text style={styles.registerText}>Don't have an account? </Text>
-            <TouchableOpacity onPress={() => router.push("/register")}>
+            <TouchableOpacity onPress={() => onCreateAccount?.()}>
               <Text style={styles.registerLink}>Register</Text>
             </TouchableOpacity>
           </View>

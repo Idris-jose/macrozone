@@ -27,13 +27,15 @@ interface Props {
 
 export default function ConfirmPaymentSheet({ visible, onClose, onConfirm, data }: Props) {
   const AVATAR_PALETTE = ['#4a72ff', '#1FC98C', '#f07048', '#b06bff'];
-  const initials = data.recipientName
+  const recipientName = data?.recipientName || 'Transfer';
+  const initials = recipientName
     .split(' ')
+    .filter(Boolean)
     .map(w => w[0])
     .join('')
     .slice(0, 2)
     .toUpperCase();
-  const avatarBg = AVATAR_PALETTE[data.recipientName.charCodeAt(0) % AVATAR_PALETTE.length];
+  const avatarBg = AVATAR_PALETTE[(recipientName.charCodeAt(0) || 0) % AVATAR_PALETTE.length];
 
   return (
     <BottomSheet visible={visible} onClose={onClose} sheetHeight={440}>
